@@ -1,42 +1,30 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/content/site';
+import { products, productPath } from '@/content/products';
 
+// No lastModified: a build-time date would claim every page changed on every deploy,
+// and Google learns to ignore it. Add real dates here only if they are tracked.
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://argos-eo.com';
-
     return [
         {
-            url: baseUrl,
-            lastModified: new Date(),
+            url: SITE_URL,
             changeFrequency: 'monthly',
             priority: 1.0,
         },
-        {
-            url: `${baseUrl}/urunler/asl40`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
+        // Every product in src/content/products.ts is listed automatically, with its images.
+        ...products.map((product) => ({
+            url: `${SITE_URL}${productPath(product)}`,
+            changeFrequency: 'monthly' as const,
             priority: 0.8,
-        },
+            images: [...new Set([product.seo.image, product.datasheet.file])].map((image) => `${SITE_URL}${image}`),
+        })),
         {
-            url: `${baseUrl}/urunler/s-battery`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/urunler/csal`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/gizlilik-politikasi`,
-            lastModified: new Date(),
+            url: `${SITE_URL}/gizlilik-politikasi`,
             changeFrequency: 'yearly',
             priority: 0.3,
         },
         {
-            url: `${baseUrl}/cerez-politikasi`,
-            lastModified: new Date(),
+            url: `${SITE_URL}/cerez-politikasi`,
             changeFrequency: 'yearly',
             priority: 0.3,
         },

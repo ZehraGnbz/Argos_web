@@ -29,6 +29,9 @@ import
 import styles from '../ProductDetail.module.css';
 import { useLanguage } from '@/context/LanguageContext';
 import EmailGatedDownloadButton from '@/components/EmailGatedDownloadButton';
+import { getProduct } from '@/content/products';
+
+const product = getProduct('s-battery');
 
 export default function SBatteryPageClient()
 {
@@ -179,7 +182,7 @@ export default function SBatteryPageClient()
                     {/* Breadcrumb */}
                     <motion.nav
                         className={styles.breadcrumb}
-                        initial={{ opacity: 0, y: -10 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4 }}
                     >
@@ -194,7 +197,7 @@ export default function SBatteryPageClient()
                         {/* Text Content */}
                         <motion.div
                             className={styles.heroText}
-                            initial={{ opacity: 0, x: -50 }}
+                            initial={false}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.6 }}
                         >
@@ -217,10 +220,10 @@ export default function SBatteryPageClient()
                                 </Link>
                                 <EmailGatedDownloadButton
                                     language={language}
-                                    fileUrl="/products/s%20battery%20datasheet.png"
-                                    productKey="s-battery"
-                                    productName="S-BATTERY"
-                                    fileName="argos-s-battery-datasheet.png"
+                                    fileUrl={product.datasheet.file}
+                                    productKey={product.slug}
+                                    productName={product.code}
+                                    fileName={product.datasheet.downloadName}
                                     className={styles.btnSecondary}
                                 >
                                     <Download size={20} />
@@ -232,16 +235,17 @@ export default function SBatteryPageClient()
                         {/* Hero Image */}
                         <motion.div
                             className={styles.heroImage}
-                            initial={{ opacity: 0, scale: 0.9 }}
+                            initial={false}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.6, delay: 0.2 }}
                         >
                             <div className={styles.imageGlow}></div>
                             <div className={styles.imageWrapper}>
                                 <Image
-                                    src="/products/s%20battery%20datasheet.png"
+                                    src="/products/s-battery-datasheet.png"
                                     alt="ARGOS S-Battery Hybrid Power Module"
                                     width={500}
+                                    sizes="(max-width: 1024px) 90vw, 500px"
                                     height={650}
                                     style={{ objectFit: 'cover' }}
                                     priority
@@ -311,9 +315,10 @@ export default function SBatteryPageClient()
                             viewport={{ once: true }}
                         >
                             <Image
-                                src="/products/s%20battery%20datasheet.png"
+                                src="/products/s-battery-datasheet.png"
                                 alt="S-Battery Specifications"
                                 width={500}
+                                sizes="(max-width: 1024px) 90vw, 500px"
                                 height={650}
                                 style={{ objectFit: 'contain' }}
                             />

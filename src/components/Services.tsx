@@ -10,93 +10,18 @@ import
     } from 'lucide-react';
 import styles from './Services.module.css';
 import { useLanguage } from '@/context/LanguageContext';
+import { serviceAreas } from '@/content/services';
 
-const services = {
-    tr: [
-        {
-            id: 'hardware',
-            title: 'Donanım Tasarımı ve Gömülü Sistemler',
-            icon: CircuitBoard,
-            items: [
-                'Analog ve Dijital Devre Tasarımı',
-                'FPGA Tabanlı Gerçek Zamanlı İşleme',
-                'Güç Dağıtımı ve Motor Sürücü Kartları',
-                'Veri Toplama ve Sensör Arayüz Kartları',
-                'Gömülü Yazılım ve RTOS Entegrasyonu',
-                'Safe and Arm Cihazları'
-            ],
-            color: '#4a90b8'
-        },
-        {
-            id: 'electrooptic',
-            title: 'Elektro-Optik Sistem Tasarımı',
-            icon: Eye,
-            items: [
-                'Hedef Tespit ve Takip Sistemleri',
-                'Laser Spot Tracking',
-                'Rangefinder ve Ölçüm Üniteleri',
-                'LIDAR Sistemleri',
-                "Lazer Designator'lar"
-            ],
-            color: '#5eb3e4'
-        },
-        {
-            id: 'test',
-            title: 'Test & Kalibrasyon Sistemleri',
-            icon: Gauge,
-            items: [
-                'Test ve Programlama Cihazları',
-                'Elektro-Optik Kalibrasyon Tezgâhları',
-                'Seeker ve Güdüm Ünitesi Test Sistemleri',
-                'Elektronik Kart Test Ekipmanları',
-                'Yer Kontrol Arayüzleri ve Destek Yazılımları'
-            ],
-            color: '#3a7ca5'
-        }
-    ],
-    en: [
-        {
-            id: 'hardware',
-            title: 'Hardware Design & Embedded Systems',
-            icon: CircuitBoard,
-            items: [
-                'Analog and Digital Circuit Design',
-                'FPGA-Based Real-Time Processing',
-                'Power Distribution & Motor Driver Boards',
-                'Data Acquisition & Sensor Interface Boards',
-                'Embedded Software & RTOS Integration',
-                'Safe and Arm Devices for Motor Ignition'
-            ],
-            color: '#4a90b8'
-        },
-        {
-            id: 'electrooptic',
-            title: 'Electro-Optical System Design',
-            icon: Eye,
-            items: [
-                'Target Detection and Tracking Systems',
-                'Laser Spot Tracking',
-                'Rangefinders and Measurement Units',
-                'LIDAR Systems',
-                'Laser Designators'
-            ],
-            color: '#5eb3e4'
-        },
-        {
-            id: 'test',
-            title: 'Test & Calibration Systems',
-            icon: Gauge,
-            items: [
-                'Test and Programming Devices',
-                'Electro-Optical Calibration Benches',
-                'Seeker and Guidance Unit Test Systems',
-                'Electronic Board Test Equipment',
-                'Ground Control Interfaces and Support Software'
-            ],
-            color: '#3a7ca5'
-        }
-    ]
+// Icon and accent colour per service area (presentation only). Texts come from src/content/services.ts.
+const appearance = {
+    hardware: { icon: CircuitBoard, color: '#4a90b8' },
+    electrooptic: { icon: Eye, color: '#5eb3e4' },
+    test: { icon: Gauge, color: '#3a7ca5' },
 };
+
+const buildServices = (language: 'tr' | 'en') => serviceAreas[language].map((area) => ({ ...area, ...appearance[area.id] }));
+
+const services = { tr: buildServices('tr'), en: buildServices('en') };
 
 const containerVariants: Variants = {
     hidden: { opacity: 0 },

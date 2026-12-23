@@ -7,6 +7,9 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import CookieConsent from "@/components/CookieConsent";
 import ImageRightClickGuard from "@/components/ImageRightClickGuard";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { SITE_URL } from "@/content/site";
+import { serviceAreas } from "@/content/services";
+import MotionProvider from "@/components/MotionProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -33,7 +36,6 @@ const figtree = Figtree({
 });
 
 const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
-const SITE_URL = "https://argos-eo.com";
 const TR_DESCRIPTION = "Lazer mesafe ölçerler, hedef takip sistemleri ve elektro-optik savunma çözümleri. ODTÜ Teknokent merkezli yerli ve milli teknoloji.";
 const EN_DESCRIPTION = "Laser range finders, target tracking systems, and advanced electro-optical defense solutions developed in METU Technopolis.";
 
@@ -43,7 +45,8 @@ export const metadata: Metadata = {
     default: "Argos Elektro-Optik | İleri Teknoloji Savunma Çözümleri",
     template: "%s | Argos Elektro-Optik",
   },
-  description: `${TR_DESCRIPTION} ${EN_DESCRIPTION}`,
+  // Turkish only: the site is served in Turkish to search engines; a mixed TR+EN snippet reads badly in results.
+  description: TR_DESCRIPTION,
   keywords: [
     "elektro-optik",
     "lazer mesafe ölçer",
@@ -79,7 +82,7 @@ export const metadata: Metadata = {
   // Open Graph
   openGraph: {
     title: "Argos Elektro-Optik | İleri Teknoloji Savunma Çözümleri",
-    description: `${TR_DESCRIPTION} ${EN_DESCRIPTION}`,
+    description: TR_DESCRIPTION,
     url: SITE_URL,
     siteName: "Argos Elektro-Optik",
     locale: "tr_TR",
@@ -87,7 +90,8 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/argos-anasayfa.png",
+        // 1200x630 share image (LinkedIn, WhatsApp, X) cropped from the homepage hero image.
+        url: "/og/home.jpg",
         width: 1200,
         height: 630,
         alt: "Argos Elektro-Optik - İleri Teknoloji Savunma Çözümleri",
@@ -99,8 +103,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Argos Elektro-Optik | İleri Teknoloji Savunma Çözümleri",
-    description: `${TR_DESCRIPTION} ${EN_DESCRIPTION}`,
-    images: ["/argos-anasayfa.png"],
+    description: TR_DESCRIPTION,
+    images: ["/og/home.jpg"],
   },
 
   // Robots
@@ -142,9 +146,32 @@ const structuredData = {
     "@type": "PostalAddress",
     streetAddress: "Mustafa Kemal Mahallesi, Bilişim İnovasyon Merkezi, ODTÜ Teknokent",
     addressLocality: "Ankara",
+    postalCode: "06800",
     addressCountry: "TR",
   },
   email: "info@argoseo.com",
+  // Where the company is: ODTÜ Teknokent, with the coordinates of the map on the contact section.
+  location: {
+    "@type": "Place",
+    name: "ODTÜ Teknokent",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Mustafa Kemal Mahallesi, Bilişim İnovasyon Merkezi, ODTÜ Teknokent",
+      addressLocality: "Ankara",
+      postalCode: "06800",
+      addressCountry: "TR",
+    },
+    geo: { "@type": "GeoCoordinates", latitude: 39.9082832, longitude: 32.7314033 },
+    hasMap: "https://www.google.com/maps?q=39.9082832,32.7314033",
+  },
+  // info@ is the single contact channel, for technical support and quotes (as the contact section says).
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: "info@argoseo.com",
+    areaServed: "TR",
+    availableLanguage: ["Turkish", "English"],
+  },
   sameAs: [
     "https://www.linkedin.com/company/argos-eo",
   ],
@@ -155,6 +182,8 @@ const structuredData = {
     "LIDAR",
     "Gömülü Sistemler",
     "Savunma Teknolojileri",
+    // Service areas and items from the homepage "Hizmetlerimiz" section.
+    ...serviceAreas.tr.flatMap((area) => [area.title, ...area.items]),
   ],
   areaServed: {
     "@type": "Country",
@@ -190,12 +219,14 @@ export default function RootLayout({
     <html lang="tr" className={`${inter.variable} ${outfit.variable} ${saira.variable} ${figtree.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <LanguageProvider>
-          <ImageRightClickGuard />
-          <GoogleAnalytics />
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-          <CookieConsent />
+          <MotionProvider>
+            <ImageRightClickGuard />
+            <GoogleAnalytics />
+            <Navbar />
+            <main>{children}</main>
+            <Footer />
+            <CookieConsent />
+          </MotionProvider>
         </LanguageProvider>
         {/* Keep JSON-LD outside <head> to reduce extension-induced head hydration mismatches. */}
         <script

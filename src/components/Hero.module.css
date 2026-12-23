@@ -5,7 +5,7 @@
     align-items: center;
     background:
         linear-gradient(145deg, rgba(6, 18, 36, 0.88) 0%, rgba(10, 26, 47, 0.78) 50%, rgba(6, 18, 36, 0.9) 100%),
-        url('/argos-anasayfa.png');
+        url('/argos-anasayfa.webp');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;

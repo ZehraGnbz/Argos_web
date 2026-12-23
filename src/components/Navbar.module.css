@@ -28,6 +28,24 @@
     color: #0a1628;
 }
 
+/* Language switch on the light scrolled bar: the inactive option was light grey on light blue. */
+.navbar.scrolled .langToggle {
+    border-color: rgba(10, 22, 40, 0.28);
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.navbar.scrolled .langOption {
+    color: #0a1628;
+}
+
+.navbar.scrolled .langOption:hover {
+    color: var(--accent-blue);
+}
+
+.navbar.scrolled .langActive {
+    color: #061224;
+}
+
 
 
 .container {
@@ -166,7 +184,9 @@
     height: 10px;
 }
 
-.navItemWithMenu:hover .productsDropdown {
+/* focus-within: keyboard (Tab) users open the product menu by focusing "Ürünlerimiz" */
+.navItemWithMenu:hover .productsDropdown,
+.navItemWithMenu:focus-within .productsDropdown {
     display: block;
     opacity: 1;
     pointer-events: auto;

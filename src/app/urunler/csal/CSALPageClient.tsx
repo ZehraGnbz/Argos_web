@@ -26,6 +26,9 @@ import
 import styles from '../ProductDetail.module.css';
 import { useLanguage } from '@/context/LanguageContext';
 import EmailGatedDownloadButton from '@/components/EmailGatedDownloadButton';
+import { getProduct } from '@/content/products';
+
+const product = getProduct('csal');
 
 export default function CSALPageClient()
 {
@@ -211,7 +214,7 @@ export default function CSALPageClient()
                     {/* Breadcrumb */}
                     <motion.nav
                         className={styles.breadcrumb}
-                        initial={{ opacity: 0, y: -10 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4 }}
                     >
@@ -226,7 +229,7 @@ export default function CSALPageClient()
                         {/* Text Content */}
                         <motion.div
                             className={styles.heroText}
-                            initial={{ opacity: 0, x: -50 }}
+                            initial={false}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.6 }}
                         >
@@ -249,10 +252,10 @@ export default function CSALPageClient()
                                 </Link>
                                 <EmailGatedDownloadButton
                                     language={language}
-                                    fileUrl="/products/csal-datasheet.png"
-                                    productKey="csal"
-                                    productName="C-SAL"
-                                    fileName="argos-csal-datasheet.png"
+                                    fileUrl={product.datasheet.file}
+                                    productKey={product.slug}
+                                    productName={product.code}
+                                    fileName={product.datasheet.downloadName}
                                     className={styles.btnSecondary}
                                 >
                                     <Download size={20} />
@@ -264,7 +267,7 @@ export default function CSALPageClient()
                         {/* Hero Image */}
                         <motion.div
                             className={styles.heroImage}
-                            initial={{ opacity: 0, scale: 0.9 }}
+                            initial={false}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.6, delay: 0.2 }}
                         >
@@ -289,6 +292,7 @@ export default function CSALPageClient()
                                                 src={item.src}
                                                 alt={item.alt}
                                                 width={500}
+                                                sizes="(max-width: 1024px) 90vw, 500px"
                                                 height={650}
                                                 style={{ objectFit: 'cover' }}
                                                 priority
@@ -375,6 +379,7 @@ export default function CSALPageClient()
                                 src="/products/csal-datasheet.png"
                                 alt="C-SAL Detailed Specifications"
                                 width={500}
+                                sizes="(max-width: 1024px) 90vw, 500px"
                                 height={700}
                                 style={{ objectFit: 'contain' }}
                             />

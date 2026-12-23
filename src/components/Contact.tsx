@@ -150,6 +150,7 @@ export default function Contact()
                             </p>
                             <div className={styles.mapWrapper}>
                                 <iframe
+                                    title={`${t.address}: ODTÜ Teknokent`}
                                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14345.997911373777!2d32.73140328715821!3d39.908283200000014!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d347c53f28dff7%3A0xca27e3853847f199!2sOdt%C3%BC%20Teknokent!5e1!3m2!1str!2str!4v1749758787433!5m2!1str!2str"
                                     width="100%"
                                     height="100%"
@@ -181,25 +182,11 @@ export default function Contact()
                             </div>
                         </div>
 
-                        <div className={`${styles.infoCard} ${styles.sideInfoCard}`}>
-                            <div className={styles.infoIcon}>
-                                <Image
-                                    src="/argos-call.png"
-                                    alt="Telefon"
-                                    width={60}
-                                    height={60}
-                                    style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
-                                />
-                            </div>
-                            <div>
-                                <h4 className={styles.infoTitle}>{t.phone}</h4>
-                                <p className={styles.infoText}>-</p>
-                            </div>
-                        </div>
-
                         <form className={`${styles.infoCard} ${styles.messageCard}`} onSubmit={handleSubmitMessage}>
                             <h4 className={styles.infoTitle}>{t.leaveMessage}</h4>
                             <p className={styles.messageDesc}>{t.leaveMessageDesc}</p>
+                            {/* Screen-reader labels; the placeholder disappears once the user starts typing. */}
+                            <label htmlFor="contact-full-name" className="sr-only">{t.fullName}</label>
                             <input
                                 id="contact-full-name"
                                 name="fullName"
@@ -211,6 +198,7 @@ export default function Contact()
                                 autoComplete="name"
                                 required
                             />
+                            <label htmlFor="contact-email" className="sr-only">{t.yourEmail}</label>
                             <input
                                 id="contact-email"
                                 name="email"
@@ -222,6 +210,7 @@ export default function Contact()
                                 autoComplete="email"
                                 required
                             />
+                            <label htmlFor="contact-message" className="sr-only">{t.yourMessage}</label>
                             <textarea
                                 id="contact-message"
                                 name="message"

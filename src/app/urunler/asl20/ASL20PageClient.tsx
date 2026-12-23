@@ -24,6 +24,9 @@ import
 import styles from '../ProductDetail.module.css';
 import { useLanguage } from '@/context/LanguageContext';
 import EmailGatedDownloadButton from '@/components/EmailGatedDownloadButton';
+import { getProduct } from '@/content/products';
+
+const product = getProduct('asl40');
 
 export default function ASL40PageClient()
 {
@@ -172,7 +175,7 @@ export default function ASL40PageClient()
                     {/* Breadcrumb */}
                     <motion.nav
                         className={styles.breadcrumb}
-                        initial={{ opacity: 0, y: -10 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4 }}
                     >
@@ -187,7 +190,7 @@ export default function ASL40PageClient()
                         {/* Text Content */}
                         <motion.div
                             className={styles.heroText}
-                            initial={{ opacity: 0, x: -50 }}
+                            initial={false}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.6 }}
                         >
@@ -206,10 +209,10 @@ export default function ASL40PageClient()
                                 </Link>
                                 <EmailGatedDownloadButton
                                     language={language}
-                                    fileUrl="/products/asl40-datasheet.png"
-                                    productKey="asl40"
-                                    productName="ASL-40"
-                                    fileName="argos-asl40-datasheet.png"
+                                    fileUrl={product.datasheet.file}
+                                    productKey={product.slug}
+                                    productName={product.code}
+                                    fileName={product.datasheet.downloadName}
                                     className={styles.btnSecondary}
                                 >
                                     <Download size={20} />
@@ -221,7 +224,7 @@ export default function ASL40PageClient()
                         {/* Hero Image */}
                         <motion.div
                             className={styles.heroImage}
-                            initial={{ opacity: 0, scale: 0.9 }}
+                            initial={false}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.6, delay: 0.2 }}
                         >
@@ -231,6 +234,7 @@ export default function ASL40PageClient()
                                     src="/products/asl40-datasheet.png"
                                     alt="ARGOS ASL-40 Laser Range Finder"
                                     width={500}
+                                    sizes="(max-width: 1024px) 90vw, 500px"
                                     height={650}
                                     style={{ objectFit: 'cover' }}
                                     priority
@@ -303,6 +307,7 @@ export default function ASL40PageClient()
                                 src="/products/asl40-datasheet.png"
                                 alt="ASL-40 Product Overview"
                                 width={500}
+                                sizes="(max-width: 1024px) 90vw, 500px"
                                 height={700}
                                 style={{ objectFit: 'contain' }}
                             />

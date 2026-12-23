@@ -2,71 +2,27 @@
 
 import { motion, useInView, Variants } from 'framer-motion';
 import { useRef } from 'react';
-import { Crosshair, Battery, Radar, ArrowRight } from 'lucide-react';
+import { Crosshair, Battery, Radar, ArrowRight, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import styles from './Products.module.css';
 import { useLanguage } from '@/context/LanguageContext';
+import { products as productList } from '@/content/products';
 
-const products = {
-    tr: [
-        {
-            id: 'asl40',
-            title: 'Lazer Mesafe Ölçer',
-            subtitle: 'ASL-40',
-            description: '40 metre menzil ve ±1cm hassasiyetle yüksek doğruluklu lazer mesafe ölçer.',
-            icon: Crosshair,
-            specs: ['40m Menzil', '±1cm Hassasiyet', 'MIL-STD-810G'],
-            color: '#4a90b8',
-        },
-        {
-            id: 's-battery',
-            title: 'Hibrit Batarya Paketi',
-            subtitle: 'S-BATTERY',
-            description: 'Uzun ömürlü ve yüksek güvenilirlikli askeri sınıf hibrit batarya sistemi.',
-            icon: Battery,
-            specs: ['Isı Yönetimi', 'Akıllı BMS', '1.000.000+ Döngü'],
-            color: '#5eb3e4',
-        },
-        {
-            id: 'csal',
-            title: 'Lazer Spot Tracker',
-            subtitle: 'CSAL',
-            description: 'İHA sistemleri için hassas hedefleme özellikli lazer spot takip modülü.',
-            icon: Radar,
-            specs: ['Çok Bantlı', 'Düşük Gecikme', 'Kompakt Tasarım'],
-            color: '#6cc4e8',
-        },
-    ],
-    en: [
-        {
-            id: 'asl40',
-            title: 'Laser Range Finder',
-            subtitle: 'ASL-40',
-            description: 'High-precision laser range finder with 40-meter range and ±1cm accuracy.',
-            icon: Crosshair,
-            specs: ['40m Range', '±1cm Accuracy', 'MIL-STD-810G'],
-            color: '#4a90b8',
-        },
-        {
-            id: 's-battery',
-            title: 'Hybrid Battery Pack',
-            subtitle: 'S-BATTERY',
-            description: 'Military-grade hybrid battery system with long life and high reliability.',
-            icon: Battery,
-            specs: ['Thermal Management', 'Smart BMS', '1.000.000+ Cycles'],
-            color: '#5eb3e4',
-        },
-        {
-            id: 'csal',
-            title: 'Laser Spot Tracker',
-            subtitle: 'CSAL',
-            description: 'Laser spot tracking module for UAV systems with precision targeting.',
-            icon: Radar,
-            specs: ['Multi-Band', 'Low Latency', 'Compact Design'],
-            color: '#6cc4e8',
-        },
-    ],
+// Icon and accent colour per product (presentation only). Texts come from src/content/products.ts.
+const appearance: Record<string, { icon: LucideIcon; color: string }> = {
+    asl40: { icon: Crosshair, color: '#4a90b8' },
+    's-battery': { icon: Battery, color: '#5eb3e4' },
+    csal: { icon: Radar, color: '#6cc4e8' },
 };
+const fallbackAppearance = { icon: Crosshair, color: '#4a90b8' };
+
+const buildCards = (language: 'tr' | 'en') => productList.map((product) => ({
+    id: product.slug,
+    ...product.card[language],
+    ...(appearance[product.slug] ?? fallbackAppearance),
+}));
+
+const products = { tr: buildCards('tr'), en: buildCards('en') };
 
 const containerVariants: Variants = {
     hidden: { opacity: 0 },

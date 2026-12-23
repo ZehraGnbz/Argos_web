@@ -6,6 +6,7 @@ import { ArrowUp, Linkedin } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import styles from './Footer.module.css';
 import { useLanguage } from '@/context/LanguageContext';
+import { products, productPath } from '@/content/products';
 
 export default function Footer()
 {
@@ -95,9 +96,10 @@ export default function Footer()
                     <div className={`${styles.column} ${styles.panel}`}>
                         <h4 className={styles.columnTitle}>{t.products}</h4>
                         <ul className={styles.links}>
-                            <li><Link href="/urunler/asl40">Laser Range Finder</Link></li>
-                            <li><Link href="/urunler/s-battery">Hybrid Battery Pack</Link></li>
-                            <li><Link href="/urunler/csal">Laser Spot Tracker</Link></li>
+                            {/* Footer product links use the English card titles in both languages, as before. */}
+                            {products.map((product) => (
+                                <li key={product.slug}><Link href={productPath(product)}>{product.card.en.title}</Link></li>
+                            ))}
                         </ul>
                     </div>
 

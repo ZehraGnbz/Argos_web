@@ -3,15 +3,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import styles from './page.module.css';
 import type { ContactMessage as LocalContactMessage, DownloadLead as LocalDownloadLead } from '@/lib/adminLogStore';
+import { products } from '@/content/products';
 
 type LeadRow = LocalDownloadLead;
 type MessageRow = LocalContactMessage;
 
 const productOptions = [
   { value: '', label: 'All products' },
-  { value: 'asl40', label: 'ASL-40' },
-  { value: 'csal', label: 'C-SAL' },
-  { value: 's-battery', label: 'S-BATTERY' },
+  ...products.map((product) => ({ value: product.slug, label: product.code })),
 ];
 
 export default function DownloadLeadsAdminPage()

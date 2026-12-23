@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import styles from './Navbar.module.css';
 import { useLanguage } from '@/context/LanguageContext';
+import { products, productPath } from '@/content/products';
 
 const navItems = {
     tr: [
@@ -26,18 +27,9 @@ const navItems = {
     ],
 };
 
-const productItems = {
-    tr: [
-        { name: 'ASL-40', href: '/urunler/asl40' },
-        { name: 'S-BATTERY', href: '/urunler/s-battery' },
-        { name: 'C-SAL', href: '/urunler/csal' },
-    ],
-    en: [
-        { name: 'ASL-40', href: '/urunler/asl40' },
-        { name: 'S-BATTERY', href: '/urunler/s-battery' },
-        { name: 'C-SAL', href: '/urunler/csal' },
-    ],
-};
+// Product menu entries come from the product list; codes are the same in both languages.
+const productMenuItems = products.map((product) => ({ name: product.code, href: productPath(product) }));
+const productItems = { tr: productMenuItems, en: productMenuItems };
 
 export default function Navbar()
 {
@@ -149,7 +141,8 @@ export default function Navbar()
             >
                 <div className={styles.container}>
                     {/* Logo */}
-                    <Link href="/" className={styles.logo}>
+                    {/* Same behaviour as "Ana Sayfa": scroll to top on the homepage, go home elsewhere. */}
+                    <Link href="/" className={styles.logo} onClick={(e) => handleNavClick(e, '/')}>
                         <motion.div
                             className={styles.logoIcon}
                             whileHover={{ scale: 1.05 }}
@@ -227,6 +220,8 @@ export default function Navbar()
                         className={styles.mobileMenuBtn}
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         aria-label="Toggle menu"
+                        aria-expanded={isMobileMenuOpen}
+                        aria-controls="mobile-menu"
                         whileTap={{ scale: 0.92 }}
                     >
                         {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -241,7 +236,7 @@ export default function Navbar()
                         className={styles.mobileBackdrop}
                         onClick={() => setIsMobileMenuOpen(false)}
                     />
-                    <div className={styles.mobileMenu}>
+                    <div className={styles.mobileMenu} id="mobile-menu">
                         <ul className={styles.mobileNavList}>
                             {items.map((item) => (
                                 <li key={item.name}>

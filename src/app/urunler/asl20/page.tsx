@@ -1,6 +1,7 @@
-import { redirect } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 
+// ASL-20 was renamed to ASL-40 for good: a permanent (308) redirect tells search engines to move to the new URL.
 export default function ASL40LegacyRedirectPage()
 {
-    redirect('/urunler/asl40');
+    permanentRedirect('/urunler/asl40');
 }
