@@ -24,6 +24,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // Keep <html lang> in sync so screen readers and CSS uppercase (i → I vs İ) follow the active language.
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const setLanguage = (value: Language) => {
     setLanguageState(value);
     window.localStorage.setItem(STORAGE_KEY, value);

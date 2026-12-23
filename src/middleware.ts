@@ -15,7 +15,8 @@ function unauthorizedResponse() {
 
 export function middleware(request: NextRequest) {
   if (!ADMIN_USER || !ADMIN_PASS) {
-    return NextResponse.next();
+    // Fail closed: without configured credentials the admin area stays locked.
+    return new NextResponse('Admin panel is not configured', { status: 503 });
   }
 
   const authHeader = request.headers.get('authorization');

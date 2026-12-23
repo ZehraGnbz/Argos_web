@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
             {
                 userAgent: '*',
                 allow: '/',
-                disallow: ['/api/', '/_next/'],
+                // Do not block /_next/: it serves the CSS, JS, fonts and images Google needs to render pages.
+                disallow: ['/api/'],
             },
         ],
         sitemap: 'https://argos-eo.com/sitemap.xml',

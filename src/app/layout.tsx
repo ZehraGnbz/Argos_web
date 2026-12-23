@@ -72,15 +72,9 @@ export const metadata: Metadata = {
   creator: "Argos Elektro-Optik",
   publisher: "Argos Elektro-Optik",
 
-  // Canonical URL
+  // Canonical URLs are set per page; a canonical here would be inherited by every page
+  // and tell Google that all of them are copies of the homepage.
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: "/",
-    languages: {
-      tr: "/",
-      en: "/",
-    },
-  },
 
   // Open Graph
   openGraph: {
