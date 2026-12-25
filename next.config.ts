@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    // ASL-40 was renamed LidarGO; ASL20 is passive (hidden in products.ts). Keep old links and search results working.
+    // Not permanent for ASL20: browsers do not cache a temporary redirect, so the page can come back later.
+    return [
+      { source: '/urunler/asl40', destination: '/urunler/lidargo', permanent: true },
+      { source: '/urunler/asl20', destination: '/urunler/lidargo', permanent: false },
+    ];
+  },
   async headers() {
     // React needs eval() in development for debugging features; never allow it in production.
     const devEval = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '';

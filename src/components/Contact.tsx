@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
-import Image from 'next/image';
+import { Mail, MapPin } from 'lucide-react';
 import styles from './Contact.module.css';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -132,48 +132,37 @@ export default function Contact()
                     transition={{ duration: 0.6, delay: 0.2 }}
                 >
                     <div className={`${styles.infoCard} ${styles.addressCard}`}>
-                        <div className={styles.infoIcon}>
-                            <Image
-                                src="/argos-location.png"
-                                alt="Konum"
-                                width={60}
-                                height={60}
-                                style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
-                            />
-                        </div>
-                        <div className={styles.addressContent}>
-                            <h4 className={styles.infoTitle}>{t.address}</h4>
-                            <p className={styles.infoText}>
-                                ODTÜ Teknokent<br />
-                                Bilişim İnovasyon Merkezi<br />
-                                Mustafa Kemal Mahallesi, Ankara
-                            </p>
-                            <div className={styles.mapWrapper}>
-                                <iframe
-                                    title={`${t.address}: ODTÜ Teknokent`}
-                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14345.997911373777!2d32.73140328715821!3d39.908283200000014!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d347c53f28dff7%3A0xca27e3853847f199!2sOdt%C3%BC%20Teknokent!5e1!3m2!1str!2str!4v1749758787433!5m2!1str!2str"
-                                    width="100%"
-                                    height="100%"
-                                    style={{ border: 0, minHeight: '280px', borderRadius: '14px' }}
-                                    allowFullScreen
-                                    loading="lazy"
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                ></iframe>
+                        <div className={styles.addressHeader}>
+                            <MapPin className={styles.infoIcon} size={26} strokeWidth={1.75} aria-hidden="true" />
+                            <div>
+                                <h4 className={styles.infoTitle}>{t.address}</h4>
+                                <p className={styles.infoText}>
+                                    ODTÜ Teknokent<br />
+                                    Bilişim İnovasyon Merkezi<br />
+                                    Mustafa Kemal Mahallesi, Ankara
+                                </p>
                             </div>
+                        </div>
+                        {/* Map spans the full card width, below the address. */}
+                        <div className={styles.mapWrapper}>
+                            <iframe
+                                title={`${t.address}: ODTÜ Teknokent`}
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14345.997911373777!2d32.73140328715821!3d39.908283200000014!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d347c53f28dff7%3A0xca27e3853847f199!2sOdt%C3%BC%20Teknokent!5e1!3m2!1str!2str!4v1749758787433!5m2!1str!2str"
+                                className={styles.mapFrame}
+                                width="100%"
+                                height="100%"
+                                // Inline as well, so the map never falls back to the browser's default 300×150 iframe size.
+                                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+                                allowFullScreen
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                            ></iframe>
                         </div>
                     </div>
 
                     <div className={styles.sideCards}>
                         <div className={`${styles.infoCard} ${styles.sideInfoCard}`}>
-                            <div className={styles.infoIcon}>
-                                <Image
-                                    src="/argos-mail.png"
-                                    alt="E-posta"
-                                    width={60}
-                                    height={60}
-                                    style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
-                                />
-                            </div>
+                            <Mail className={styles.infoIcon} size={26} strokeWidth={1.75} aria-hidden="true" />
                             <div>
                                 <h4 className={styles.infoTitle}>{t.email}</h4>
                                 <a href="mailto:info@argoseo.com" className={styles.infoLink}>

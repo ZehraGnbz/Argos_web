@@ -35,7 +35,7 @@
 }
 
 .container {
-    max-width: 1280px;
+    max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 1.5rem;
     display: grid;
@@ -74,7 +74,7 @@
 }
 
 .highlight {
-    background: linear-gradient(135deg, var(--tech-cyan), var(--bright-cyan));
+    background: linear-gradient(135deg, var(--bright-cyan), #c2e0ec);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

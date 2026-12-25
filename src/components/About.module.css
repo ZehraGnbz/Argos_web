@@ -6,7 +6,7 @@
 }
 
 .container {
-    max-width: 1280px;
+    max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 1.5rem;
 }
@@ -14,7 +14,7 @@
 /* Header */
 .header {
     text-align: center;
-    max-width: 700px;
+    max-width: 1000px; /* wide enough for a one-line title on big screens */
     margin: 0 auto 4rem;
 }
 
@@ -45,24 +45,33 @@
 }
 
 .subtitle {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
     font-size: clamp(0.98rem, 2.2vw, 1.1rem);
     color: var(--dark-gray);
     line-height: 1.7;
 }
 
 /* Features */
+/* Wide, low cards: icon on the left, title and description beside it. */
 .features {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    gap: 1.75rem;
     margin-bottom: 4rem;
 }
 
 .featureCard {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 1.25rem;
+    align-items: start;
     background: linear-gradient(160deg, rgba(195, 211, 220, 0.68) 0%, rgba(171, 194, 206, 0.54) 100%);
-    border-radius: 20px;
-    padding: 2rem;
-    text-align: center;
+    border-radius: 18px;
+    padding: 1.75rem 2rem;
+    text-align: left;
     box-shadow: 0 6px 17px rgba(19, 45, 63, 0.14);
     border: 1px solid rgba(53, 81, 99, 0.22);
     backdrop-filter: blur(5px);
@@ -76,24 +85,25 @@
 }
 
 .featureIcon {
-    width: 70px;
-    height: 70px;
+    grid-row: 1 / span 2;
+    width: 72px;
+    height: 72px;
     border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 1.5rem;
 }
 
 .featureTitle {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     font-weight: 700;
     color: var(--primary-dark);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
 }
 
 .featureDescription {
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--dark-gray);
     line-height: 1.6;
 }
@@ -136,10 +146,9 @@
 }
 
 /* Capabilities */
+/* Core capabilities: ticked items with a hairline above each (no boxes). */
 .capabilities {
     display: block;
-    max-width: 860px;
-    margin: 0 auto;
 }
 
 .capContent {
@@ -150,30 +159,69 @@
     font-size: 1.75rem;
     font-weight: 700;
     color: var(--primary-dark);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+    text-align: center;
 }
 
 .capList {
     list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.75rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 .capItem {
+    flex: 0 1 calc((100% - 2 * 2.5rem) / 3);
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 0;
-    font-size: 1rem;
-    color: var(--dark-gray);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(29, 66, 88, 0.25);
+    position: relative;
 }
 
-.capItem:last-child {
-    border-bottom: none;
+/* Short accent at the start of each hairline. */
+.capItem::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 36px;
+    height: 2px;
+    background: var(--tech-cyan);
+    transition: width 0.3s ease;
 }
 
-.capIcon {
+.capItem:hover::before {
+    width: 72px;
+}
+
+.capCheck {
     color: var(--tech-cyan);
     flex-shrink: 0;
+    margin-top: 0.15rem;
+}
+
+.capText {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    line-height: 1.45;
+}
+
+@media (max-width: 1024px) {
+    .capItem {
+        flex-basis: calc((100% - 2.5rem) / 2);
+    }
+}
+
+@media (max-width: 649px) {
+    .capItem {
+        flex-basis: 100%;
+    }
 }
 
 /* Responsive */
@@ -181,6 +229,30 @@
     .features {
         grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem;
+    }
+
+    /* Two per row: a lone last card spans the full row instead of sitting alone on the left. */
+    .featureCard:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .featureCard {
+        padding: 1.4rem 1.5rem;
+        column-gap: 1rem;
+    }
+
+    .featureIcon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+    }
+
+    .featureTitle {
+        font-size: 1.15rem;
+    }
+
+    .featureDescription {
+        font-size: 0.92rem;
     }
 
     .statsGrid {
@@ -193,9 +265,6 @@
 }
 
 @media (max-width: 768px) {
-    .features {
-        grid-template-columns: 1fr;
-    }
 
     .statsGrid {
         grid-template-columns: repeat(2, 1fr);
@@ -225,5 +294,12 @@
 
     .capItem {
         font-size: 0.94rem;
+    }
+}
+
+/* Two cards per row down to 650px; one per row on phones. */
+@media (max-width: 649px) {
+    .features {
+        grid-template-columns: 1fr;
     }
 }

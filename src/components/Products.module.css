@@ -6,7 +6,7 @@
 }
 
 .container {
-    max-width: 1280px;
+    max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 1.5rem;
 }
@@ -14,7 +14,7 @@
 /* Header */
 .header {
     text-align: center;
-    max-width: 700px;
+    max-width: 1000px; /* wide enough for a one-line title on big screens */
     margin: 0 auto 4rem;
 }
 
@@ -45,6 +45,9 @@
 }
 
 .subtitle {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
     font-size: clamp(0.98rem, 2.2vw, 1.1rem);
     color: var(--dark-gray);
     line-height: 1.7;
@@ -55,7 +58,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
-    max-width: 1120px;
+    max-width: calc(var(--container-max) - 160px);
     margin: 0 auto;
 }
 
@@ -70,6 +73,9 @@
     backdrop-filter: blur(6px);
     overflow: hidden;
     transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    /* Column layout so the "Detaylı Bilgi" link always sits at the bottom of the card. */
+    display: flex;
+    flex-direction: column;
 }
 
 .card:hover {
@@ -156,6 +162,8 @@
 /* Card Link */
 .cardLink {
     display: inline-flex;
+    align-self: flex-start;
+    margin-top: auto;
     align-items: center;
     gap: 0.5rem;
     color: var(--tech-cyan);
@@ -204,11 +212,20 @@
     }
 }
 
-@media (max-width: 768px) {
+/* Two cards per row on tablets, one per row only below 620px. */
+@media (max-width: 960px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 619px) {
     .grid {
         grid-template-columns: 1fr;
     }
+}
 
+@media (max-width: 768px) {
     .products {
         padding: 4rem 0;
     }
@@ -220,8 +237,6 @@
     .card {
         padding: 1.5rem;
         border-radius: 16px;
-        text-align: center;
-        align-items: center;
     }
 
     .productTitle {
@@ -230,6 +245,14 @@
 
     .productDescription {
         font-size: 0.88rem;
+    }
+}
+
+/* One card per row (phones): centred card content. */
+@media (max-width: 619px) {
+    .card {
+        text-align: center;
+        align-items: center;
     }
 
     .spec {
@@ -248,5 +271,6 @@
 
     .cardLink {
         justify-content: center;
+        align-self: center;
     }
 }

@@ -143,3 +143,6 @@ vite.config.ts.timestamp-*
 
 # runtime local data files
 data/
+
+# Source drafts and full-size images for product pages (web-ready copies live in public/products)
+/product_src/

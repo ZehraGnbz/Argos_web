@@ -43,7 +43,7 @@
 .container {
     position: relative;
     z-index: 2;
-    max-width: 1280px;
+    max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 1.5rem;
 }
@@ -67,7 +67,8 @@
     text-align: center;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    /* Top-aligned so every column starts on the same line, whatever its length. */
+    justify-content: flex-start;
     min-height: 210px;
     box-shadow: none;
     transition: transform 0.2s ease;
@@ -198,8 +199,9 @@
 }
 
 .contactIcon {
-    filter: brightness(0) invert(1);
-    opacity: 0.92;
+    color: var(--bright-cyan);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
 }
 
 .contactList a {
@@ -223,7 +225,7 @@
 
 .copyright {
     font-size: 0.82rem;
-    color: var(--dark-gray);
+    color: var(--medium-gray);
 }
 
 .scrollTop {
@@ -254,7 +256,7 @@
 }
 
 .legalLinks a {
-    color: var(--dark-gray);
+    color: var(--medium-gray);
     text-decoration: none;
     transition: color 0.3s ease;
 }
@@ -264,7 +266,7 @@
 }
 
 .divider {
-    color: var(--dark-gray);
+    color: var(--medium-gray);
     opacity: 0.5;
 }
 

@@ -8,7 +8,7 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import styles from './Navbar.module.css';
 import { useLanguage } from '@/context/LanguageContext';
-import { products, productPath } from '@/content/products';
+import { products, productPath, productMenuLabel } from '@/content/products';
 
 const navItems = {
     tr: [
@@ -27,9 +27,11 @@ const navItems = {
     ],
 };
 
-// Product menu entries come from the product list; codes are the same in both languages.
-const productMenuItems = products.map((product) => ({ name: product.code, href: productPath(product) }));
-const productItems = { tr: productMenuItems, en: productMenuItems };
+// Product menu entries come from the product list (menu label per language, defaulting to the code).
+const productItems = {
+    tr: products.map((product) => ({ name: productMenuLabel(product, 'tr'), href: productPath(product) })),
+    en: products.map((product) => ({ name: productMenuLabel(product, 'en'), href: productPath(product) })),
+};
 
 export default function Navbar()
 {

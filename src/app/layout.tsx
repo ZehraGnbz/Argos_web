@@ -5,7 +5,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import CookieConsent from "@/components/CookieConsent";
-import ImageRightClickGuard from "@/components/ImageRightClickGuard";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { SITE_URL } from "@/content/site";
 import { serviceAreas } from "@/content/services";
@@ -37,12 +36,12 @@ const figtree = Figtree({
 
 const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const TR_DESCRIPTION = "Lazer mesafe ölçerler, hedef takip sistemleri ve elektro-optik savunma çözümleri. ODTÜ Teknokent merkezli yerli ve milli teknoloji.";
-const EN_DESCRIPTION = "Laser range finders, target tracking systems, and advanced electro-optical defense solutions developed in METU Technopolis.";
+const EN_DESCRIPTION = "Laser range finders, target tracking systems, and advanced electro-optical defense solutions developed in METU Technopolis, Ankara.";
 
 export const metadata: Metadata = {
   // Temel Meta
   title: {
-    default: "Argos Elektro-Optik | İleri Teknoloji Savunma Çözümleri",
+    default: "Argos Elektro-Optik | Elektro-Optik Savunma Çözümleri – Ankara",
     template: "%s | Argos Elektro-Optik",
   },
   // Turkish only: the site is served in Turkish to search engines; a mixed TR+EN snippet reads badly in results.
@@ -59,7 +58,7 @@ export const metadata: Metadata = {
     "Argos Elektro-Optik",
     "laser range finder",
     "Laser Spot Tracker",
-    "ASL-40",
+    "LidarGO",
     "CSAL",
     "savunma teknolojileri",
     "elektro-optik sistem tasarımı",
@@ -81,7 +80,7 @@ export const metadata: Metadata = {
 
   // Open Graph
   openGraph: {
-    title: "Argos Elektro-Optik | İleri Teknoloji Savunma Çözümleri",
+    title: "Argos Elektro-Optik | Elektro-Optik Savunma Çözümleri – Ankara",
     description: TR_DESCRIPTION,
     url: SITE_URL,
     siteName: "Argos Elektro-Optik",
@@ -102,7 +101,7 @@ export const metadata: Metadata = {
   // Twitter
   twitter: {
     card: "summary_large_image",
-    title: "Argos Elektro-Optik | İleri Teknoloji Savunma Çözümleri",
+    title: "Argos Elektro-Optik | Elektro-Optik Savunma Çözümleri – Ankara",
     description: TR_DESCRIPTION,
     images: ["/og/home.jpg"],
   },
@@ -137,7 +136,7 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Argos Elektro-Optik",
-  alternateName: "Argos Electro-Optics",
+  alternateName: ["Argos Electro-Optics", "ArgosEO", "Argos EO", "Argos"],
   url: SITE_URL,
   logo: `${SITE_URL}/argos-logo.png`,
   description: `${TR_DESCRIPTION} ${EN_DESCRIPTION}`,
@@ -195,7 +194,7 @@ const websiteStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Argos Elektro-Optik",
-  alternateName: "Argos Electro-Optics",
+  alternateName: ["Argos Electro-Optics", "ArgosEO", "Argos EO", "Argos"],
   url: SITE_URL,
   description: `${TR_DESCRIPTION} ${EN_DESCRIPTION}`,
   inLanguage: ["tr", "en"],
@@ -220,7 +219,6 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         <LanguageProvider>
           <MotionProvider>
-            <ImageRightClickGuard />
             <GoogleAnalytics />
             <Navbar />
             <main>{children}</main>

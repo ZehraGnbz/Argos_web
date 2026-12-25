@@ -2,7 +2,7 @@
 
 import { motion, useInView, Variants } from 'framer-motion';
 import { useRef } from 'react';
-import { Crosshair, Battery, Radar, ArrowRight, type LucideIcon } from 'lucide-react';
+import { Crosshair, Battery, BatteryCharging, Cpu, Radar, ArrowRight, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import styles from './Products.module.css';
 import { useLanguage } from '@/context/LanguageContext';
@@ -10,9 +10,13 @@ import { products as productList } from '@/content/products';
 
 // Icon and accent colour per product (presentation only). Texts come from src/content/products.ts.
 const appearance: Record<string, { icon: LucideIcon; color: string }> = {
-    asl40: { icon: Crosshair, color: '#4a90b8' },
-    's-battery': { icon: Battery, color: '#5eb3e4' },
+    asl20: { icon: Crosshair, color: '#4a90b8' },
+    asl100: { icon: Crosshair, color: '#3a7ca5' },
+    lidargo: { icon: Crosshair, color: '#4a90b8' },
     csal: { icon: Radar, color: '#6cc4e8' },
+    's-battery': { icon: Battery, color: '#5eb3e4' },
+    'jetson-pab-carrier': { icon: Cpu, color: '#4a90b8' },
+    'power-module': { icon: BatteryCharging, color: '#5eb3e4' },
 };
 const fallbackAppearance = { icon: Crosshair, color: '#4a90b8' };
 
@@ -53,13 +57,6 @@ export default function Products()
     const { language } = useLanguage();
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, amount: 0.2 });
-    const preventNewTabOpen = (e: React.MouseEvent<HTMLAnchorElement>) =>
-    {
-        if (e.button === 1 || e.metaKey || e.ctrlKey)
-        {
-            e.preventDefault();
-        }
-    };
     const t = language === 'tr'
         ? {
             titlePrefix: 'İleri Teknoloji',
@@ -124,9 +121,10 @@ export default function Products()
                                     <Icon size={32} style={{ color: UNIFIED_ICON_COLOR }} />
                                 </div>
 
-                                <span className={styles.productSubtitle}>{product.subtitle}</span>
+                                {/* lang="en": codes like "Jetson PAB Carrier" are shown in capitals; Turkish rules would turn i into İ. */}
+                                <span className={styles.productSubtitle} lang="en">{product.subtitle}</span>
                                 <h3 className={styles.productTitle}>{product.title}</h3>
-                                <p className={styles.productDescription}>{product.description}</p>
+                                {product.description ? <p className={styles.productDescription}>{product.description}</p> : null}
 
                                 <ul className={styles.specs}>
                                     {product.specs.map((spec, index) => (
@@ -140,9 +138,6 @@ export default function Products()
                                 <Link
                                     href={`/urunler/${product.id}`}
                                     className={styles.cardLink}
-                                    onMouseDown={preventNewTabOpen}
-                                    onAuxClick={preventNewTabOpen}
-                                    draggable={false}
                                 >
                                     {t.detail}
                                     <ArrowRight size={18} />

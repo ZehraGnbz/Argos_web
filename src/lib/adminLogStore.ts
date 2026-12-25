@@ -30,10 +30,10 @@ const MESSAGES_FILE = path.join(DATA_DIR, 'contact-messages.json');
 const REDIS_LEADS_KEY = 'argos:admin-logs:download-leads';
 const REDIS_MESSAGES_KEY = 'argos:admin-logs:contact-messages';
 
-const hasRedisEnv = Boolean(
-  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-);
-const redis = hasRedisEnv ? Redis.fromEnv() : null;
+// Vercel's Upstash integration may name these KV_REST_API_URL / KV_REST_API_TOKEN instead.
+const redisUrl = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+const redis = redisUrl && redisToken ? new Redis({ url: redisUrl, token: redisToken }) : null;
 
 async function ensureStore() {
   await mkdir(DATA_DIR, { recursive: true });

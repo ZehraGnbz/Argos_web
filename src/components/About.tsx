@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Award, Zap, TrendingUp, Users, CheckCircle2 } from 'lucide-react';
+import { Award, Check, Zap, TrendingUp, Users } from 'lucide-react';
 import styles from './About.module.css';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -23,8 +23,8 @@ const features = {
         },
         {
             icon: TrendingUp,
-            title: 'Düşük Maliyetli',
-            description: 'Hem teknolojide hem toplam mülkiyet maliyetinde alternatiflerin önünde.',
+            title: 'Maliyet-Performans Avantajı',
+            description: 'Üstün teknolojik performans, rekabetçi maliyet ve yüksek operasyonel verimlilik.',
             color: '#3a7ca5'
         }
     ],
@@ -128,7 +128,7 @@ export default function About()
                                     className={styles.featureIcon}
                                     style={{ background: `${feature.color}15` }}
                                 >
-                                    <Icon size={32} style={{ color: UNIFIED_ICON_COLOR }} />
+                                    <Icon size={34} style={{ color: UNIFIED_ICON_COLOR }} />
                                 </div>
                                 <h3 className={styles.featureTitle}>{feature.title}</h3>
                                 <p className={styles.featureDescription}>{feature.description}</p>
@@ -152,13 +152,13 @@ export default function About()
                                 <motion.li
                                     key={index}
                                     className={styles.capItem}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: false, amount: 0.65 }}
-                                    transition={{ delay: 0.2 + index * 0.08 }}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, amount: 0.5 }}
+                                    transition={{ delay: 0.1 + index * 0.08 }}
                                 >
-                                    <CheckCircle2 size={20} className={styles.capIcon} />
-                                    {item}
+                                    <Check size={18} strokeWidth={2.5} className={styles.capCheck} aria-hidden="true" />
+                                    <span className={styles.capText}>{item}</span>
                                 </motion.li>
                             ))}
                         </ul>

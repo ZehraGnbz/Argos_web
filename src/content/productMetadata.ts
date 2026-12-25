@@ -3,6 +3,7 @@ import { SITE_NAME } from './site';
 import { productPath, type Product } from './products';
 
 /** Page metadata (title, description, canonical, share cards) for a product page, from the product list. */
+// Share cards reuse the full SEO description: LinkedIn warns when a description is under 100 characters.
 export function productMetadata(product: Product): Metadata
 {
     const title = `${product.seo.name} | ${SITE_NAME}`;
@@ -14,10 +15,9 @@ export function productMetadata(product: Product): Metadata
         title: { absolute: title },
         alternates: { canonical: productPath(product) },
         description: product.seo.description,
-        keywords: product.seo.keywords,
         openGraph: {
             title,
-            description: product.seo.ogDescription,
+            description: product.seo.description,
             url: productPath(product),
             siteName: SITE_NAME,
             locale: 'tr_TR',
@@ -27,7 +27,7 @@ export function productMetadata(product: Product): Metadata
         twitter: {
             card: 'summary_large_image',
             title,
-            description: product.seo.ogDescription,
+            description: product.seo.description,
             images: [shareImage.url],
         },
     };

@@ -6,7 +6,7 @@
 }
 
 .container {
-    max-width: 1280px;
+    max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 1.5rem;
     position: relative;
@@ -16,7 +16,7 @@
 /* Header */
 .header {
     text-align: center;
-    max-width: 700px;
+    max-width: 1000px; /* wide enough for a one-line title on big screens */
     margin: 0 auto 4rem;
 }
 
@@ -40,13 +40,16 @@
 }
 
 .highlight {
-    background: linear-gradient(135deg, var(--tech-cyan), var(--bright-cyan));
+    background: linear-gradient(135deg, var(--bright-cyan), #c2e0ec);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
 .subtitle {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
     font-size: clamp(0.98rem, 2.2vw, 1.1rem);
     color: var(--medium-gray);
     line-height: 1.7;
@@ -187,9 +190,6 @@
 }
 
 @media (max-width: 768px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
 
     .services {
         padding: 4rem 0;
@@ -215,5 +215,12 @@
     .item {
         font-size: 0.86rem;
         padding: 0.5rem 0;
+    }
+}
+
+/* Two cards per row down to 650px; one per row on phones. */
+@media (max-width: 649px) {
+    .grid {
+        grid-template-columns: 1fr;
     }
 }

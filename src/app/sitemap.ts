@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/content/site';
 import { products, productPath } from '@/content/products';
+import { productDetails } from '@/content/product-details';
 
 // No lastModified: a build-time date would claim every page changed on every deploy,
 // and Google learns to ignore it. Add real dates here only if they are tracked.
@@ -16,7 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             url: `${SITE_URL}${productPath(product)}`,
             changeFrequency: 'monthly' as const,
             priority: 0.8,
-            images: [...new Set([product.seo.image, product.datasheet.file])].map((image) => `${SITE_URL}${image}`),
+            images: [...new Set([
+                product.seo.image,
+                ...(productDetails[product.slug]?.gallery.map((image) => image.src) ?? []),
+                // Only image datasheets belong in the image sitemap; PDFs are not images.
+                ...(product.datasheet && /\.(png|jpe?g|webp)$/i.test(product.datasheet.file) ? [product.datasheet.file] : []),
+            ])].map((image) => `${SITE_URL}${image}`),
         })),
         {
             url: `${SITE_URL}/gizlilik-politikasi`,

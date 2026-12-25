@@ -12,16 +12,19 @@
 /* CSS Variables - Color Palette */
 :root {
   /* Primary Colors */
+  /* Page width: 1280px on usual screens, growing with very wide screens up to 1600px. */
+  --container-max: clamp(1280px, 82vw, 1600px);
+
   --primary-dark: #0b2234;
   --primary-blue: #1d4258;
   --accent-blue: #2c5e79;
   --tech-cyan: #4f889f;
-  --bright-cyan: #78a7bb;
+  --bright-cyan: #93bfd2; /* accent text on dark navy; lightened for contrast */
   --global-icon-color: rgba(44, 94, 121, 1);
   
   /* Neutral Colors */
   --light-gray: #dbe5eb;
-  --medium-gray: #9cb0be;
+  --medium-gray: #b8c8d3; /* muted text on dark navy; lightened for contrast */
   --dark-gray: #355163;
   --white: #ffffff;
   --black: #000000;
@@ -70,7 +73,8 @@
 /* Base Styles */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 110px;
+  /* Compact (scrolled) header height, so a section starts right under it; keep in step with .navbar.scrolled in Navbar.module.css. */
+  scroll-padding-top: 54px;
   font-size: 16px;
 }
 
@@ -153,7 +157,7 @@ a:hover {
 /* Utility Classes */
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 var(--space-lg);
 }
@@ -180,7 +184,7 @@ a:hover {
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, var(--tech-cyan), var(--bright-cyan));
+  background: linear-gradient(135deg, var(--bright-cyan), #c2e0ec);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

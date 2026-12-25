@@ -2,11 +2,11 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUp, Linkedin } from 'lucide-react';
+import { ArrowUp, Linkedin, Mail, MapPin } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import styles from './Footer.module.css';
 import { useLanguage } from '@/context/LanguageContext';
-import { products, productPath } from '@/content/products';
+import { products, productPath, productMenuLabel } from '@/content/products';
 
 export default function Footer()
 {
@@ -96,9 +96,9 @@ export default function Footer()
                     <div className={`${styles.column} ${styles.panel}`}>
                         <h4 className={styles.columnTitle}>{t.products}</h4>
                         <ul className={styles.links}>
-                            {/* Footer product links use the English card titles in both languages, as before. */}
+                            {/* Same names as the navbar product menu, in the current language. */}
                             {products.map((product) => (
-                                <li key={product.slug}><Link href={productPath(product)}>{product.card.en.title}</Link></li>
+                                <li key={product.slug}><Link href={productPath(product)}>{productMenuLabel(product, language)}</Link></li>
                             ))}
                         </ul>
                     </div>
@@ -108,25 +108,11 @@ export default function Footer()
                         <h4 className={styles.columnTitle}>{t.contact}</h4>
                         <ul className={styles.contactList}>
                             <li>
-                                <Image
-                                    src="/argos-location.png"
-                                    alt="Konum"
-                                    width={18}
-                                    height={18}
-                                    className={styles.contactIcon}
-                                    style={{ objectFit: 'contain' }}
-                                />
+                                <MapPin className={styles.contactIcon} size={16} strokeWidth={1.75} aria-hidden="true" />
                                 <span>ODTÜ Teknokent, Ankara</span>
                             </li>
                             <li>
-                                <Image
-                                    src="/argos-mail.png"
-                                    alt="E-posta"
-                                    width={18}
-                                    height={18}
-                                    className={styles.contactIcon}
-                                    style={{ objectFit: 'contain' }}
-                                />
+                                <Mail className={styles.contactIcon} size={16} strokeWidth={1.75} aria-hidden="true" />
                                 <a href="mailto:info@argoseo.com">info@argoseo.com</a>
                             </li>
                         </ul>

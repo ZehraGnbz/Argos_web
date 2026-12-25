@@ -24,7 +24,7 @@
 }
 
 .container {
-    max-width: 1280px;
+    max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 1.5rem;
 }
@@ -49,7 +49,7 @@
 }
 
 .breadcrumb span {
-    color: var(--dark-gray);
+    color: var(--medium-gray);
 }
 
 .breadcrumbCurrent {
@@ -91,7 +91,7 @@
 
 .subtitle {
     font-size: 1.25rem;
-    color: var(--tech-cyan);
+    color: var(--bright-cyan);
     margin-bottom: 1.5rem;
     font-weight: 500;
 }
@@ -215,14 +215,14 @@
 
 /* Key Features Section */
 .featuresSection {
-    padding: 4rem 0;
+    padding: 2.65rem 0 4rem;
     background: var(--gradient-section);
 }
 
 .sectionHeader {
     text-align: center;
     max-width: 700px;
-    margin: 0 auto 3rem;
+    margin: 0 auto 1.5rem;
 }
 
 .sectionBadge {
@@ -233,7 +233,6 @@
     font-size: 0.98rem;
     font-weight: 600;
     border-radius: 50px;
-    margin-bottom: 1rem;
 }
 
 /* Highlight "Technical Specifications" badge slightly more on product pages */
@@ -272,52 +271,57 @@
 .featuresGrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    gap: 1.25rem;
 }
 
+/* Compact cards sized to their short text: icon on the left, title and value beside it. */
 .featureCard {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
     background: var(--white);
-    border-radius: 20px;
-    padding: 2rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
     border: 1px solid rgba(0, 0, 0, 0.05);
-    transition: all 0.4s ease;
+    transition: all 0.3s ease;
 }
 
 .featureCard:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
     border-color: var(--tech-cyan);
 }
 
 .featureIcon {
-    width: 60px;
-    height: 60px;
-    border-radius: 14px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1.25rem;
     background: rgba(74, 144, 184, 0.1);
     color: var(--tech-cyan);
 }
 
 .featureTitle {
-    font-size: 1.15rem;
+    font-size: 1rem;
     font-weight: 700;
+    line-height: 1.35;
     color: var(--primary-dark);
-    margin-bottom: 0.5rem;
 }
 
 .featureDescription {
-    font-size: 0.95rem;
+    margin-top: 0.2rem;
+    font-size: 0.88rem;
     color: var(--dark-gray);
-    line-height: 1.6;
+    line-height: 1.45;
 }
 
 /* Specifications Section */
 .specsSection {
-    padding: 4rem 0;
+    padding: 2.65rem 0 4rem;
     background: var(--gradient-dark);
 }
 
@@ -328,25 +332,26 @@
 .specsGrid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+    gap: 1.25rem;
 }
 
+/* Compact like the feature cards. */
 .specCategory {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    padding: 2rem;
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
 }
 
 .specCategoryTitle {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    font-size: 1.25rem;
+    gap: 0.6rem;
+    font-size: 1.05rem;
     font-weight: 700;
     color: var(--white);
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.7rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -362,7 +367,7 @@
     display: grid;
     grid-template-columns: 1fr 1.5fr;
     gap: 1rem;
-    padding: 0.75rem 0;
+    padding: 0.45rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -383,7 +388,7 @@
 
 /* Applications Section */
 .applicationsSection {
-    padding: 4rem 0;
+    padding: 2.65rem 0 4rem;
     background: var(--gradient-section);
 }
 
@@ -394,80 +399,100 @@
 .applicationsGrid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+    gap: 1rem;
 }
 
+/* Compact like the feature cards: icon on the left, name beside it. */
 .applicationCard {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
     background: var(--white);
-    border-radius: 16px;
-    padding: 2rem 1.5rem;
-    text-align: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
     border: 1px solid rgba(0, 0, 0, 0.05);
     transition: all 0.3s ease;
 }
 
 .applicationCard:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
     border-color: var(--tech-cyan);
 }
 
 .applicationIcon {
-    width: 70px;
-    height: 70px;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 1rem;
     background: linear-gradient(135deg, rgba(74, 144, 184, 0.1), rgba(94, 179, 228, 0.1));
     color: var(--tech-cyan);
 }
 
 .applicationTitle {
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 600;
+    line-height: 1.35;
     color: var(--primary-dark);
 }
 
 /* Datasheet Section */
 .datasheetSection {
-    padding: 4rem 0;
+    padding: 2.65rem 0 4rem;
     background: var(--gradient-dark);
 }
 
 .datasheetContent {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    gap: 2rem;
     align-items: center;
 }
 
+/* Compact like the cards and tables. */
+.datasheetText h2,
 .datasheetText h3 {
-    font-size: 1.75rem;
+    font-size: 1.35rem;
     font-weight: 700;
     color: var(--white);
-    margin-bottom: 1rem;
+    margin-bottom: 0.6rem;
 }
 
 .datasheetText p {
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: var(--medium-gray);
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+}
+
+.datasheetText p:last-child {
+    margin-bottom: 0;
 }
 
 .datasheetImage {
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .datasheetImage img {
     display: block;
     width: 100%;
     height: auto;
+}
+
+/* Overview photo: the shadow sits on the photo itself, not on the wider column behind it. */
+.overviewPhoto {
+    box-shadow: none;
+    overflow: visible;
+}
+
+.overviewPhoto img {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 /* CTA Section */
@@ -498,6 +523,241 @@
     gap: 1rem;
     justify-content: center;
     flex-wrap: wrap;
+}
+
+/* ---------- Shared product page template additions ---------- */
+
+/* Square frame so product photos of any shape sit centred; transparent PNG/WebP photos float on a soft glow. */
+.productImageFrame {
+    width: min(100%, 520px);
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(circle at 50% 45%, rgba(120, 167, 187, 0.22) 0%, rgba(11, 34, 52, 0.15) 70%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.productImageFrame .heroSliderTrack {
+    height: 100%;
+}
+
+.productImageFrame .heroSlide {
+    height: 100%;
+    padding: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.productImageFrame img {
+    border-radius: 0;
+}
+
+/* Drawings and block diagrams have white backgrounds; give them a matching frame. */
+.figureFrame {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.figureFrame img {
+    display: block;
+}
+
+.drawingSection {
+    padding: 2.65rem 0 4rem;
+    background: var(--gradient-dark);
+}
+
+.drawingSection .figureFrame {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.drawingSection .sectionBadge {
+    color: var(--bright-cyan);
+}
+
+/* Single full-width item in a spec table (draft items without a label). */
+.specRowSingle {
+    grid-template-columns: 1fr;
+}
+
+/* "i" icon beside a table title; its notes appear on hover, keyboard focus or tap. */
+.infoTip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.infoTipButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--bright-cyan);
+    cursor: help;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.infoTipButton:hover,
+.infoTipButton:focus-visible {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.infoTipPanel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 20;
+    width: min(420px, 80vw);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.9rem 1.1rem;
+    background: #0f2a3d;
+    border: 1px solid rgba(120, 167, 187, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #d5e1e8;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+
+.infoTipPanel strong {
+    color: var(--white);
+    font-size: 0.9rem;
+}
+
+.infoTip:hover .infoTipPanel,
+.infoTip:focus-within .infoTipPanel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .infoTipPanel {
+        left: auto;
+        right: -1rem;
+    }
+}
+
+/* Three short tables side by side. */
+.specsGrid3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1024px) {
+    .specsGrid3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Long tables: full width, rows split into two columns. */
+.specCategoryFull {
+    grid-column: 1 / -1;
+}
+
+.specTableSplit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+}
+
+@media (max-width: 768px) {
+    .specTableSplit {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tables with three or more columns (pin-outs, signal maps). */
+.wideTableBlock {
+    margin-top: 1.25rem;
+}
+
+.wideTableScroll {
+    overflow-x: auto;
+}
+
+.wideTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.wideTable th,
+.wideTable td {
+    padding: 0.45rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+}
+
+.wideTable th {
+    color: var(--bright-cyan);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+}
+
+.wideTable td {
+    color: var(--light-gray);
+}
+
+.wideTable td:first-child,
+.wideTable td:nth-child(2) {
+    color: var(--white);
+    font-weight: 500;
+}
+
+/* Pin table in a narrow column: description cells wrap instead of being pushed out of view. */
+.compactTable th,
+.compactTable td {
+    padding: 0.45rem 0.5rem;
+}
+
+.compactTable td:not(:first-child):not(:nth-child(2)),
+.compactTable th:not(:first-child):not(:nth-child(2)) {
+    white-space: normal;
+}
+
+.tableNote {
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    color: var(--medium-gray);
+}
+
+.notesBlock {
+    margin-top: 1.25rem;
+    padding: 1.1rem 1.4rem;
+    border-left: 3px solid var(--tech-cyan);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 0 12px 12px 0;
+}
+
+.notesBlock p {
+    font-size: 0.92rem;
+    color: var(--medium-gray);
+    line-height: 1.7;
+    margin-bottom: 0.6rem;
+}
+
+.notesBlock p:last-child {
+    margin-bottom: 0;
+}
+
+/* Products with two application lists show them one after another. */
+.applicationGroup + .applicationGroup {
+    margin-top: 2.25rem;
 }
 
 /* Responsive */

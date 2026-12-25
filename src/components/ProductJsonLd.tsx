@@ -1,22 +1,32 @@
 import { SITE_NAME, SITE_URL } from '@/content/site';
 import { productPath, type Product } from '@/content/products';
+import type { ProductDetail } from '@/content/product-details/types';
 
 /**
  * schema.org data for a product page: the Product itself and the page's breadcrumb trail.
- * Invisible on the page. Everything here is taken from text the site already shows.
+ * Invisible on the page. Everything here is taken from text the page already shows.
  */
-export default function ProductJsonLd({ product }: { product: Product })
+export default function ProductJsonLd({ product, detail }: { product: Product; detail: ProductDetail })
 {
     const url = `${SITE_URL}${productPath(product)}`;
 
-    // Other names the product appears under on the site (menu code, homepage card titles in TR/EN),
+    // Other names the product appears under on the site (code, menu labels, homepage card titles in TR/EN),
     // so searches with any of these terms can be matched to it.
     const alternateNames = [...new Set([
         product.code,
+        product.menuLabel?.tr,
+        product.menuLabel?.en,
         product.card.tr.subtitle,
         product.card.tr.title,
         product.card.en.title,
-    ])].filter((name) => name !== product.seo.name);
+        detail.tr.title,
+    ].filter((name): name is string => Boolean(name)))].filter((name) => name !== product.seo.name);
+
+    // Label/value rows of the page's Turkish spec tables, exactly as shown.
+    const properties = detail.tr.tables
+        .flatMap((table) => table.rows)
+        .filter((row) => row[0] && row[1])
+        .map((row) => ({ '@type': 'PropertyValue', name: row[0], value: row[1] }));
 
     const data = {
         '@context': 'https://schema.org',
@@ -29,14 +39,10 @@ export default function ProductJsonLd({ product }: { product: Product })
                 model: product.code,
                 description: product.seo.description,
                 url,
-                image: `${SITE_URL}${product.seo.image}`,
+                image: [...new Set([product.seo.image, ...detail.gallery.map((image) => image.src)])].map((src) => `${SITE_URL}${src}`),
                 brand: { '@type': 'Brand', name: SITE_NAME },
                 manufacturer: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-                additionalProperty: product.keySpecs.map((spec) => ({
-                    '@type': 'PropertyValue',
-                    name: spec.label,
-                    value: spec.value,
-                })),
+                additionalProperty: properties,
             },
             {
                 // Mirrors the visible breadcrumb on the page: Ana Sayfa > Ürünler > product.
